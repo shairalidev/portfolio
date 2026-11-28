@@ -1,7 +1,6 @@
 import { Icon } from '@iconify/react';
 import Seo from '../components/ui/Seo';
 import PageHeader from '../components/ui/PageHeader';
-import Reveal from '../components/ui/Reveal';
 import ContactForm from '../components/forms/ContactForm';
 import { SITE_URL, absoluteUrl, profile, whatsappUrl } from '../lib/content';
 
@@ -30,13 +29,13 @@ const Contact = () => (
 
     <section className="section section--flush-top">
       <div className="container contact-layout">
-        <Reveal className="contact-card contact-card--form">
+        <div className="contact-card contact-card--form">
           <h2>Send a message</h2>
           <ContactForm />
-        </Reveal>
+        </div>
 
         <div className="contact-side">
-          <Reveal delay={100}>
+          <div>
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="contact-card contact-card--whatsapp">
               <Icon icon="ic:baseline-whatsapp" aria-hidden="true" />
               <span>
@@ -45,8 +44,8 @@ const Contact = () => (
               </span>
               <Icon icon="solar:arrow-right-up-linear" className="contact-card__arrow" aria-hidden="true" />
             </a>
-          </Reveal>
-          <Reveal delay={160}>
+          </div>
+          <div>
             <a href={`mailto:${profile.email}`} className="contact-card contact-card--link">
               <Icon icon="solar:letter-bold-duotone" aria-hidden="true" />
               <span>
@@ -55,8 +54,8 @@ const Contact = () => (
               </span>
               <Icon icon="solar:arrow-right-up-linear" className="contact-card__arrow" aria-hidden="true" />
             </a>
-          </Reveal>
-          <Reveal delay={220} className="contact-card">
+          </div>
+          <div className="contact-card">
             <h3>Elsewhere</h3>
             <ul className="contact-socials">
               {profile.socials.map((s) => (
@@ -68,10 +67,10 @@ const Contact = () => (
                 </li>
               ))}
             </ul>
-          </Reveal>
-          <Reveal delay={280} className="contact-card contact-card--note">
+          </div>
+          <div className="contact-card contact-card--note">
             <p>Remote, working with clients in the USA and Europe, with several overlapping hours every day.</p>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

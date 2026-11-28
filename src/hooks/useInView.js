@@ -6,6 +6,8 @@ const useInView = ({ rootMargin = '0px 0px -10% 0px', threshold = 0.12, once = t
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
+    // Tells the inline script in index.html that reveal animations are live, so it keeps them hidden.
+    window.__appReady = true;
     const el = ref.current;
     if (!el) return undefined;
     if (!('IntersectionObserver' in window)) {

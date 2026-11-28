@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import Lenis from 'lenis';
 
 let lenis = null;
 
@@ -26,17 +25,23 @@ const useSmoothScroll = () => {
     const coarse = window.matchMedia('(pointer: coarse)').matches;
     if (prefersReducedMotion() || coarse) return undefined;
 
-    lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    // Loaded on demand so it stays out of the critical JS path.
+    let cancelled = false;
     let frame;
-    const raf = (time) => {
-      lenis.raf(time);
+    import('lenis').then(({ default: Lenis }) => {
+      if (cancelled) return;
+      lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+      const raf = (time) => {
+        lenis.raf(time);
+        frame = requestAnimationFrame(raf);
+      };
       frame = requestAnimationFrame(raf);
-    };
-    frame = requestAnimationFrame(raf);
+    });
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(frame);
-      lenis.destroy();
+      lenis?.destroy();
       lenis = null;
     };
   }, []);

@@ -72,7 +72,7 @@ const Achievements = () => (
 
     <section className="section section--tight">
       <div className="container">
-        <Reveal className="fiverr-record">
+        <div className="fiverr-record">
           <div className="fiverr-record__head">
             <div>
               <p className="eyebrow">Freelance on Fiverr</p>
@@ -93,7 +93,7 @@ const Achievements = () => (
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
 
         <div className="fiverr-reviews">
           {fiverr.reviews.map((r, i) => (

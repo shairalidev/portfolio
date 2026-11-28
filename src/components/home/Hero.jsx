@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Icon } from '@iconify/react';
 import Button from '../ui/Button';
 import useReducedMotion from '../../hooks/useReducedMotion';
@@ -25,6 +26,9 @@ const supportsFastWebGL = () => {
   }
 };
 
+// The front card of the stack is the largest image in the first viewport.
+const LCP_CARD = 1;
+
 const INTERACTION_EVENTS = ['pointermove', 'pointerdown', 'wheel', 'scroll', 'keydown', 'touchstart'];
 
 /** CSS-3D stack of project screens: shown on phones, without WebGL, or while the 3D scene loads. */
@@ -32,7 +36,15 @@ const HeroStack = () => (
   <div className="hero-stack" aria-hidden="true">
     {projects.slice(0, 3).map((p, i) => (
       <div key={p.slug} className={`hero-stack__card hero-stack__card--${i}`} style={{ '--project': p.accent }}>
-        <img src={p.cover} alt={`${p.coverAlt}, built by Shair Ali`} width="800" height="500" loading={i === 1 ? 'eager' : 'lazy'} decoding="async" />
+        <img
+          src={p.cover}
+          alt={`${p.coverAlt}, built by Shair Ali`}
+          width="800"
+          height="500"
+          loading={i === LCP_CARD ? 'eager' : 'lazy'}
+          fetchpriority={i === LCP_CARD ? 'high' : undefined}
+          decoding="async"
+        />
       </div>
     ))}
   </div>
@@ -78,6 +90,9 @@ const Hero = () => {
 
   return (
     <section ref={ref} className="hero">
+      <Helmet>
+        <link rel="preload" as="image" href={projects[LCP_CARD].cover} fetchpriority="high" />
+      </Helmet>
       <div className="hero__visual">
         {use3D ? (
           <Suspense fallback={<HeroStack />}>

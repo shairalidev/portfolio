@@ -60,7 +60,7 @@ const About = () => (
 
     <section className="about-hero">
       <div className="container about-hero__inner">
-        <Reveal className="about-hero__text">
+        <div className="about-hero__text">
           <p className="eyebrow">About me</p>
           <h1 className="page-header__title">
             Hi, I&apos;m Shair. I turn ideas into <span className="text-gradient">software that runs a business.</span>
@@ -75,16 +75,16 @@ const About = () => (
             <Button href={whatsappUrl()} variant="whatsapp" iconLeft="ic:baseline-whatsapp">Chat on WhatsApp</Button>
             <Button href={profile.cv} variant="outline" iconLeft="solar:download-minimalistic-linear">Download résumé</Button>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal variant="scale" delay={150} className="about-hero__portrait">
+        <div className="about-hero__portrait">
           <TiltCard max={7}>
             <div className="portrait">
               <div className="portrait__ring" aria-hidden="true" />
               <img src={profile.portrait} alt={profile.portraitAlt} width="720" height="720" />
             </div>
           </TiltCard>
-        </Reveal>
+        </div>
       </div>
     </section>
 

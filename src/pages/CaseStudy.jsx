@@ -65,16 +65,16 @@ const CaseStudy = () => {
       <header className="case-hero">
         <div className="case-hero__glow" aria-hidden="true" />
         <div className="container">
-          <Reveal>
+          <div>
             <Link to="/work" className="back-link">
               <Icon icon="solar:arrow-left-linear" aria-hidden="true" /> All projects
             </Link>
             <p className="eyebrow">{project.category} · {project.year}</p>
             <h1 className="case-hero__title">{project.title}</h1>
             <p className="case-hero__tagline">{project.tagline}</p>
-          </Reveal>
+          </div>
 
-          <Reveal delay={120} className="case-hero__meta">
+          <div className="case-hero__meta">
             <dl>
               <div><dt>Client</dt><dd>{project.client}</dd></div>
               <div><dt>My role</dt><dd>{project.role}</dd></div>
@@ -98,14 +98,14 @@ const CaseStudy = () => {
                 Discuss a similar project
               </Button>
             </div>
-          </Reveal>
+          </div>
         </div>
       </header>
 
       {/* Showcase */}
       <section className="case-showcase">
         <div className="container">
-          <Reveal variant="scale" className="case-showcase__stage">
+          <div className="case-showcase__stage">
             <TiltCard max={3}>
               <BrowserFrame url={project.liveUrl}>
                 {project.video ? (
@@ -127,7 +127,7 @@ const CaseStudy = () => {
                 </div>
               </div>
             )}
-          </Reveal>
+          </div>
         </div>
       </section>
 

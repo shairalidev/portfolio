@@ -60,20 +60,20 @@ const ServicePage = () => {
 
       <section className="section section--flush-top">
         <div className="container two-col service-detail">
-          <Reveal className="service-detail__card">
+          <div className="service-detail__card">
             <h2><Icon icon="solar:danger-triangle-linear" aria-hidden="true" />Sound familiar?</h2>
             <ul className="service-detail__list">
               {page.problems.map((p) => <li key={p}>{p}</li>)}
             </ul>
-          </Reveal>
-          <Reveal className="service-detail__card service-detail__card--accent" delay={100}>
+          </div>
+          <div className="service-detail__card service-detail__card--accent">
             <h2><Icon icon="solar:box-linear" aria-hidden="true" />What you get</h2>
             <ul className="check-list">
               {page.deliverables.map((d) => (
                 <li key={d}><Icon icon="solar:check-circle-bold" aria-hidden="true" />{d}</li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
       </section>
 

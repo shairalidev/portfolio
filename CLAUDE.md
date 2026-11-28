@@ -43,7 +43,7 @@ No test framework is configured. Deployed on Cloudflare Pages via `.github/workf
 
 **Styling:** `src/styles/main.scss` → `_tokens` (CSS custom properties: colours, radii, spacing), `_base`, `_components`, `_home`, `_case`, `_pages`; breakpoints/mixins in `_mixins`. Brand accent `--accent: #fec544`; per-project brand colour is `--project` (set inline from `projects.json` `accent`). Dark theme only.
 
-**3D & motion:** `Hero3D` only loads on desktop with WebGL and no reduced-motion; otherwise the CSS-3D `HeroStack` fallback renders. `Reveal` handles scroll-in animations via IntersectionObserver. Everything respects `prefers-reduced-motion`.
+**3D & motion:** `Hero3D` only loads on desktop with WebGL and no reduced-motion; otherwise the CSS-3D `HeroStack` fallback renders. `Reveal` handles scroll-in animations via IntersectionObserver. Everything respects `prefers-reduced-motion`. `.reveal` only hides content while `html.reveal-on` is set (inline script in `index.html`, removed after 2.5s if the app has not started), so prerendered pages stay readable without JS. Never wrap first-viewport content (hero, page headers, stats) in `Reveal`.
 
 **SEO:** each page renders `<Seo>` (title, description, canonical, OG/Twitter, JSON-LD). Update `public/sitemap.xml` when adding pages or projects.
 
